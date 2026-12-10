@@ -83,7 +83,7 @@
       var text = knapp.textContent;
       knapp.textContent = "Låser upp…";
       try {
-        var svar = await fetch("MatappenSetup.enc");
+        var svar = await fetch("MatappenSetup.enc", { cache: "no-cache" });
         if (!svar.ok) throw new Error("hämtning");
         var data = new Uint8Array(await svar.arrayBuffer());
         var nyckelmaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(losen.value.trim()), "PBKDF2", false, ["deriveKey"]);
