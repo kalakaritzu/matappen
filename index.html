@@ -78,7 +78,7 @@
     formular.addEventListener("submit", async function (e) {
       e.preventDefault();
       fel.hidden = true;
-      if (!losen.value) { fel.textContent = "Skriv lösenordet först."; fel.hidden = false; return; }
+      if (!losen.value) { losen.focus(); return; }
       knapp.disabled = true;
       var text = knapp.textContent;
       knapp.textContent = "Låser upp…";
