@@ -1,5 +1,5 @@
 # Matappen
 
-Webbplatsen där man laddar ner Matappen till Windows: https://kalakaritzu.github.io/matappen/
+Webbplats för Matappen: https://kalakaritzu.github.io/matappen/
 
-Installationsfilen ligger under Releases.
+Installationsfilen är krypterad och låses upp med ett lösenord på sidan.

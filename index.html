@@ -22,6 +22,15 @@
     .ladda:hover { opacity: .92; }
     .ladda:active { transform: scale(.98); }
     .liten { color: var(--dov); font-size: .9rem; margin: 12px 0 0; }
+    .losen label { display: block; color: var(--dov); font-size: .9rem; margin: 0 0 6px; }
+    .rad { display: flex; gap: 10px; flex-wrap: wrap; }
+    input { flex: 1 1 200px; min-width: 0; min-height: 52px; padding: 0 14px; font: inherit; color: var(--text); background: var(--yta);
+      border: 1px solid var(--yta); border-radius: 8px; }
+    input::placeholder { color: var(--dov); }
+    input:focus { outline: 0; border-color: var(--accent); }
+    button.ladda { border: 0; cursor: pointer; font-family: inherit; }
+    button.ladda:disabled { opacity: .55; cursor: default; }
+    .fel { color: #ef8a72; font-size: .9rem; margin: 8px 0 0; }
     h2 { font-size: 1.1rem; margin: 48px 0 10px; }
     ol, ul { color: var(--dov); padding-left: 1.2em; margin: 0; }
     li { margin: 6px 0; }
@@ -37,7 +46,14 @@
     <img class="logo" src="ikon.svg" alt="" width="96" height="96">
     <h1>Matappen</h1>
     <p class="ingress">Familjens recept, favoriter och inköpslista. Nu även som program på datorn.</p>
-    <a class="ladda" href="https://github.com/kalakaritzu/matappen/releases/latest/download/MatappenSetup.exe">Ladda ner för Windows</a>
+    <form id="formular" class="losen">
+      <label for="losen">Lösenord</label>
+      <div class="rad">
+        <input id="losen" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Fråga den som delade appen">
+        <button class="ladda" type="submit" id="knapp">Ladda ner för Windows</button>
+      </div>
+      <p class="fel" id="fel" role="alert" hidden></p>
+    </form>
     <p class="liten">Windows 10 och 11 · cirka 1,4 MB · gratis</p>
 
     <h2>Så här installerar du</h2>
@@ -55,5 +71,47 @@
     </ul>
   </main>
   <footer>Matappen</footer>
+  <script>
+    // Installationsfilen ligger krypterad på sidan och låses upp i webbläsaren med lösenordet.
+    var formular = document.getElementById("formular"), losen = document.getElementById("losen"),
+        knapp = document.getElementById("knapp"), fel = document.getElementById("fel");
+    formular.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      fel.hidden = true;
+      if (!losen.value) { fel.textContent = "Skriv lösenordet först."; fel.hidden = false; return; }
+      knapp.disabled = true;
+      var text = knapp.textContent;
+      knapp.textContent = "Låser upp…";
+      try {
+        var svar = await fetch("MatappenSetup.enc");
+        if (!svar.ok) throw new Error("hämtning");
+        var data = new Uint8Array(await svar.arrayBuffer());
+        var nyckelmaterial = await crypto.subtle.importKey("raw", new TextEncoder().encode(losen.value.trim()), "PBKDF2", false, ["deriveKey"]);
+        var nyckel = await crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: data.slice(0, 16), iterations: 600000, hash: "SHA-256" },
+          nyckelmaterial, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+        var fil;
+        try {
+          fil = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(16, 28) }, nyckel, data.slice(28));
+        } catch (_) {
+          fel.textContent = "Fel lösenord. Försök igen.";
+          fel.hidden = false;
+          return;
+        }
+        var lank = document.createElement("a");
+        lank.href = URL.createObjectURL(new Blob([fil], { type: "application/octet-stream" }));
+        lank.download = "MatappenSetup.exe";
+        document.body.appendChild(lank);
+        lank.click();
+        lank.remove();
+      } catch (_) {
+        fel.textContent = "Det gick inte att hämta filen. Kontrollera internet och försök igen.";
+        fel.hidden = false;
+      } finally {
+        knapp.disabled = false;
+        knapp.textContent = text;
+      }
+    });
+  </script>
 </body>
 </html>
