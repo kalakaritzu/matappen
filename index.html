@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matappen</title>
+  <meta name="description" content="Matappen: familjens recept, inköpslista och favoriter. Ladda ner till Windows.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#131b15">
+  <link rel="icon" href="ikon.svg" type="image/svg+xml">
+  <style>
+    :root { --bg: #131b15; --yta: #1f2a22; --text: #ebf0e8; --dov: #96a598; --linje: #243128; --accent: #9bcb7a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; line-height: 1.5; }
+    main { flex: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 72px 20px 32px; }
+    .logo { width: 96px; height: 96px; display: block; }
+    h1 { font-size: 2.4rem; line-height: 1.1; margin: 24px 0 10px; }
+    .ingress { color: var(--dov); font-size: 1.1rem; margin: 0 0 32px; }
+    .ladda { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 8px;
+      background: var(--accent); color: var(--bg); font-weight: 700; font-size: 1.05rem; text-decoration: none; transition: transform .15s ease-out, opacity .15s ease-out; }
+    .ladda:hover { opacity: .92; }
+    .ladda:active { transform: scale(.98); }
+    .liten { color: var(--dov); font-size: .9rem; margin: 12px 0 0; }
+    h2 { font-size: 1.1rem; margin: 48px 0 10px; }
+    ol, ul { color: var(--dov); padding-left: 1.2em; margin: 0; }
+    li { margin: 6px 0; }
+    li strong { color: var(--text); font-weight: 600; }
+    footer { padding: 24px 20px 32px; text-align: center; color: var(--dov); font-size: .85rem; border-top: 1px solid var(--linje); }
+    a { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .ladda { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <img class="logo" src="ikon.svg" alt="" width="96" height="96">
+    <h1>Matappen</h1>
+    <p class="ingress">Familjens recept, favoriter och inköpslista. Nu även som program på datorn.</p>
+    <a class="ladda" href="https://github.com/kalakaritzu/matappen/releases/latest/download/MatappenSetup.exe">Ladda ner för Windows</a>
+    <p class="liten">Windows 10 och 11 · cirka 1,4 MB · gratis</p>
+
+    <h2>Så här installerar du</h2>
+    <ol>
+      <li>Öppna <strong>MatappenSetup.exe</strong> som du just laddade ner.</li>
+      <li>Klicka på <strong>Installera</strong>. Du behöver inte vara administratör.</li>
+      <li>Skriv <strong>Matappen</strong> i Windows sökruta eller startmeny för att öppna den.</li>
+    </ol>
+
+    <h2>Bra att veta</h2>
+    <ul>
+      <li>Windows kan visa <strong>"Windows skyddade datorn"</strong> första gången, eftersom filen inte är signerad. Klicka på <strong>Mer information</strong> och sedan <strong>Kör ändå</strong>.</li>
+      <li>Recepten är samma som i telefonappen och uppdateras av sig själva. Du behöver inte ladda ner något nytt.</li>
+      <li>Du tar bort den under <strong>Inställningar, Appar</strong>.</li>
+    </ul>
+  </main>
+  <footer>Matappen</footer>
+</body>
+</html>
